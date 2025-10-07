@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Tabel Nilai Siswa</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(to right, #6a11cb, #2575fc);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .container-box {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 900px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-weight: bold;
+      color: #333;
+    }
+    table th {
+      background: #2575fc;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="container-box">
+    <h2>Input & Tabel Nilai Siswa</h2>
+
+    <!-- Form Input -->
+    <form class="row g-3" onsubmit="event.preventDefault(); tambahData();">
+      <div class="col-md-6">
+        <label class="form-label">Nama</label>
+        <input type="text" class="form-control" id="nama" required>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">Tugas</label>
+        <input type="number" class="form-control" id="tugas" required>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">UTS</label>
+        <input type="number" class="form-control" id="uts" required>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">UAS</label>
+        <input type="number" class="form-control" id="uas" required>
+      </div>
+      <div class="col-12 text-center">
+        <button type="submit" class="btn btn-primary mt-3">Tambah Data</button>
+      </div>
+    </form>
+
+    <!-- Tabel -->
+    <div class="table-responsive mt-4">
+      <table class="table table-bordered table-hover text-center align-middle">
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Nama Siswa</th>
+            <th>Tugas</th>
+            <th>UTS</th>
+            <th>UAS</th>
+            <th>NA</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="tabelNilai">
+          <!-- Data akan muncul di sini -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    let siswa = [];
+
+    function tambahData() {
+      let nama = document.getElementById("nama").value;
+      let tugas = parseFloat(document.getElementById("tugas").value);
+      let uts = parseFloat(document.getElementById("uts").value);
+      let uas = parseFloat(document.getElementById("uas").value);
+
+      let na = (0.4 * tugas) + (0.3 * uts) + (0.3 * uas);
+
+      siswa.push({ nama, tugas, uts, uas, na });
+
+      tampilkanTabel();
+
+      document.getElementById("nama").value = "";
+      document.getElementById("tugas").value = "";
+      document.getElementById("uts").value = "";
+      document.getElementById("uas").value = "";
+    }
+
+    function hapusData(index) {
+      siswa.splice(index, 1);
+      tampilkanTabel();
+    }
+
+    function tampilkanTabel() {
+      let tabel = document.getElementById("tabelNilai");
+      tabel.innerHTML = "";
+
+      for (let i = 0; i < siswa.length; i++) {
+        let row = `
+          <tr>
+            <td>${i + 1}</td>
+            <td>${siswa[i].nama}</td>
+            <td>${siswa[i].tugas}</td>
+            <td>${siswa[i].uts}</td>
+            <td>${siswa[i].uas}</td>
+            <td>${siswa[i].na.toFixed(1)}</td>
+            <td>
+              <button class="btn btn-danger btn-sm" onclick="hapusData(${i})">Hapus</button>
+            </td>
+          </tr>
+        `;
+        tabel.innerHTML += row;
+      }
+    }
+  </script>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
